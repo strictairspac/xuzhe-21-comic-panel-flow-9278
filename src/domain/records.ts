@@ -9,10 +9,10 @@ export const fields: Field[] = [
 ]
 
 export const seedRecords: Item[] = [
-  {"id": "P12-A", "name": "雨檐远景", "group": "上排", "values": {"x": 34, "y": 32, "width": 350, "height": 225, "before": "无"}, "note": "跨页过渡之后的静态远景。"},
-  {"id": "P12-B", "name": "随铃声入巷", "group": "上排", "values": {"x": 400, "y": 36, "width": 342, "height": 222, "before": "无"}, "note": "屋檐下出现第一句拟声。"},
-  {"id": "P12-C", "name": "伞面滑落", "group": "中排", "values": {"x": 34, "y": 276, "width": 240, "height": 300, "before": "无"}, "note": "近景动作占左侧窄格。"},
-  {"id": "P12-D", "name": "沿砖缝跟拍", "group": "中排", "values": {"x": 289, "y": 277, "width": 215, "height": 298, "before": "无"}, "note": "镜头视线移到砖缝水迹。"},
-  {"id": "P12-E", "name": "借伞对话", "group": "中排", "values": {"x": 520, "y": 277, "width": 222, "height": 298, "before": "无"}, "note": "角色转身，接续下方全幅。"},
-  {"id": "P12-F", "name": "巷口收束", "group": "下排", "values": {"x": 34, "y": 598, "width": 708, "height": 398, "before": "无"}, "note": "整幅收束，留右下角页码。"},
+  {"id": "P12-A", "name": "雨檐远景", "group": "上排", "values": {"x": 34, "y": 32, "width": 350, "height": 225, "before": "无"}, "note": "跨页过渡之后的静态远景。", "rev": 0},
+  {"id": "P12-B", "name": "随铃声入巷", "group": "上排", "values": {"x": 400, "y": 36, "width": 342, "height": 222, "before": "无"}, "note": "屋檐下出现第一句拟声。", "rev": 0},
+  {"id": "P12-C", "name": "伞面滑落", "group": "中排", "values": {"x": 34, "y": 276, "width": 240, "height": 300, "before": "无"}, "note": "近景动作占左侧窄格。", "rev": 0},
+  {"id": "P12-D", "name": "沿砖缝跟拍", "group": "中排", "values": {"x": 289, "y": 277, "width": 215, "height": 298, "before": "无"}, "note": "镜头视线移到砖缝水迹。", "rev": 0},
+  {"id": "P12-E", "name": "借伞对话", "group": "中排", "values": {"x": 520, "y": 277, "width": 222, "height": 298, "before": "无"}, "note": "角色转身，接续下方全幅。", "rev": 0},
+  {"id": "P12-F", "name": "巷口收束", "group": "下排", "values": {"x": 34, "y": 598, "width": 708, "height": 398, "before": "无"}, "note": "整幅收束，留右下角页码。", "rev": 0},
 ]

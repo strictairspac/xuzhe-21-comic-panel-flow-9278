@@ -9,11 +9,13 @@ defineEmits<{ edit: [item: Item] }>()
   <div v-else class="table-scroll"><table aria-label="业务记录">
     <thead><tr><th scope="col">记录名称</th><th scope="col">分组</th>
       <th v-for="field in fields" :key="field.key" scope="col">{{ field.label }} <small v-if="field.unit">{{ field.unit }}</small></th>
-      <th scope="col">备注</th><th v-if="editable" scope="col">操作</th>
+      <th scope="col">备注</th><th v-if="editable" scope="col">版本 / 操作</th>
     </tr></thead>
     <tbody><tr v-for="item in items" :key="item.id"><th scope="row">{{ item.name }}</th><td>{{ item.group }}</td>
       <td v-for="field in fields" :key="field.key">{{ item.values[field.key] }}</td><td>{{ item.note || '—' }}</td>
-      <td v-if="editable"><AppButton class="small-button" :aria-label="'编辑 ' + item.name" @click="$emit('edit', item)">编辑</AppButton></td>
+      <td v-if="editable"><span class="rev-tag" title="底稿版本，每次保存递增；另一标签页改动后版本会变化">v{{ item.rev }}</span>
+        <AppButton class="small-button" :aria-label="'编辑 ' + item.name" @click="$emit('edit', item)">编辑</AppButton>
+      </td>
     </tr></tbody>
   </table></div>
 </template>

@@ -21,7 +21,7 @@ export function emptyRecord(fields: Field[]): Item {
   for (const field of fields) {
     values[field.key] = field.type === 'select' ? (field.options?.[0] ?? '') : ''
   }
-  return { id: '', name: '', group: '', values, note: '' }
+  return { id: '', name: '', group: '', values, note: '', rev: 0 }
 }
 
 export function fieldValue(raw: string, field: Field): InputValue {

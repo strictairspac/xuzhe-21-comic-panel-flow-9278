@@ -1,6 +1,6 @@
 export type InputValue = string | number
 export type Field = { key: string; label: string; type: 'number' | 'text' | 'select'; unit?: string; min?: number; max?: number; step?: number; options?: string[] }
-export type Item = { id: string; name: string; group: string; values: Record<string, InputValue>; note: string }
+export type Item = { id: string; name: string; group: string; values: Record<string, InputValue>; note: string; rev: number }
 export type Scenario = { name: string; description: string; values: Record<string, InputValue> }
 export type Tone = 'good' | 'warn' | 'neutral'
 export type Finding = { id: string; title: string; detail: string; value: string; tone: Tone }
@@ -14,6 +14,20 @@ export type Result = { headline: string; summary: string; metrics: Metric[]; fin
 export type Parameters = Record<string, InputValue>
 
 export type Role = 'operator' | 'reviewer' | 'reader'
-export type Snapshot = { id: string; at: string; scenario: string; parameters: Parameters; inputs: string[]; result: Result }
-export type Handoff = { runId: string; at: string; note: string }
-export type State = { items: Item[]; runs: Snapshot[]; handoffs: Handoff[]; role: Role }
+export type Snapshot = { id: string; at: string; scenario: string; parameters: Parameters; inputs: string[]; result: Result; inputFingerprint: string }
+export type PendingDraft = {
+  id: string
+  item: Item
+  baseRev: number
+  reason: string
+  at: string
+  tab: string
+}
+export type Handoff = {
+  runId: string
+  at: string
+  note: string
+  /** 签发时刻的底稿冻结快照，凭证导出始终以此为准，不受后续编辑影响。 */
+  frozenItems: Item[]
+}
+export type State = { items: Item[]; runs: Snapshot[]; handoffs: Handoff[]; drafts: PendingDraft[]; role: Role; tab: string }

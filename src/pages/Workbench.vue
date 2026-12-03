@@ -44,6 +44,9 @@ function submit() {
         <div class="actions"><AppButton primary type="submit" :disabled="app.state.role === 'reader'">{{ meta.action }}</AppButton>
           <RouterLink v-if="run" class="app-link" to="/handoff">转到{{ meta.modules[3] }}</RouterLink>
         </div>
+        <p v-if="run && workspace.isStale(run.id)" class="feedback" role="alert">
+          最新复核单已因底稿变动失效，签发前请重新演算。<RouterLink class="app-link" to="/handoff">查看失效原因</RouterLink>
+        </p>
         <p v-if="error" class="feedback" role="alert">{{ error }}</p>
       </form>
       <ResultPanel v-if="run" :result="run.result" />
